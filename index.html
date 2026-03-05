@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>スロットゲーム</title>
+
+<style>
+body{
+    font-family:sans-serif;
+    text-align:center;
+    background:linear-gradient(#222,#444);
+    color:white;
+}
+
+h1{
+    margin-top:40px;
+}
+
+.slot-area{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:40px;
+}
+
+.slot{
+    width:100px;
+    height:100px;
+    background:white;
+    color:black;
+    font-size:50px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    box-shadow:0 0 10px black;
+}
+
+button{
+    padding:15px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:gold;
+    cursor:pointer;
+}
+
+button:disabled{
+    background:gray;
+}
+
+#result{
+    margin-top:30px;
+    font-size:24px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>スロットゲーム</h1>
+
+<div class="slot-area">
+<div class="slot" id="slot1">❔</div>
+<div class="slot" id="slot2">❔</div>
+<div class="slot" id="slot3">❔</div>
+</div>
+
+<button id="spinButton">回す</button>
+
+<div id="result"></div>
+
+<script>
+
+const items = ["🍒","⭐","🔔","🍋","💎"];
+
+const slot1 = document.getElementById("slot1");
+const slot2 = document.getElementById("slot2");
+const slot3 = document.getElementById("slot3");
+const result = document.getElementById("result");
+const button = document.getElementById("spinButton");
+
+function randomItem(){
+    return items[Math.floor(Math.random()*items.length)];
+}
+
+function spin(){
+
+    button.disabled = true;
+    result.textContent="回転中...";
+
+    let spin1 = setInterval(()=>{
+        slot1.textContent = randomItem();
+    },100);
+
+    let spin2 = setInterval(()=>{
+        slot2.textContent = randomItem();
+    },100);
+
+    let spin3 = setInterval(()=>{
+        slot3.textContent = randomItem();
+    },100);
+
+    setTimeout(()=>{
+        clearInterval(spin1);
+    },1500);
+
+    setTimeout(()=>{
+        clearInterval(spin2);
+    },2000);
+
+    setTimeout(()=>{
+        clearInterval(spin3);
+
+        judge();
+
+        button.disabled=false;
+
+    },2500);
+}
+
+function judge(){
+
+    const s1 = slot1.textContent;
+    const s2 = slot2.textContent;
+    const s3 = slot3.textContent;
+
+    if(s1===s2 && s2===s3){
+        result.textContent="🎉 大当たり！！";
+    }else{
+        result.textContent="はずれ！もう一回！";
+    }
+
+}
+
+button.onclick = spin;
+
+</script>
+
+</body>
+</html>
